@@ -80,8 +80,8 @@ All 12 system, startup, network, and alert screens (`assets_lcd/screen_pic/*.png
 
 | File | Description | Size | SHA-256 / Info |
 | :--- | :--- | ---: | :--- |
-| [`firmware/Phosphor_OS_Nano3S_OC_v5.kdimg`](firmware/Phosphor_OS_Nano3S_OC_v5.kdimg) | **Firmware v5** (`app_ubi` only, `0x04200000`) | 4.69 MB | `B065F83AE0F8A124AF9EC7141E52E77EFB4E0EC9B3B358A3D5BD5802E424B29E` |
-| [`tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip`](tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip) | **Original Canaan Avalon Home Series Firmware Upgrade Tool (Windows v2.2.1)** | 50.19 MB | Official Windows flasher |
+| [`firmware/Phosphor_OS_Nano3S_OC_v5.kdimg`](https://github.com/RobSwierk/PhosphorOS/raw/main/firmware/Phosphor_OS_Nano3S_OC_v5.kdimg) | **Firmware v5** (`app_ubi` only, `0x04200000`) | 4.69 MB | `B065F83AE0F8A124AF9EC7141E52E77EFB4E0EC9B3B358A3D5BD5802E424B29E` |
+| [`tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip`](https://github.com/RobSwierk/PhosphorOS/raw/main/tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip) | **Original Canaan Avalon Home Series Firmware Upgrade Tool (Windows v2.2.1)** | 50.19 MB | Official Windows flasher |
 | [`tools/flash_linux.sh`](tools/flash_linux.sh) | **Linux CLI Flasher Script** (`x86_64` / `arm64`, uses official [`kendryte/k230_flash`](https://github.com/kendryte/k230_flash/releases)) | 2 KB | Linux CLI + [`k230_burning_tool`](https://github.com/kendryte/k230_burning_tool/releases) GUI |
 
 Because `Phosphor_OS_Nano3S_OC_v5.kdimg` contains **only the `app_ubi` partition** (1 partition, same as base Phosphor OS), flashing it preserves your `data_ubi`, factory ASIC calibration, Wi-Fi/LAN configuration, pools, `rootfs_ubi`, Linux kernel, and bootloader.
@@ -127,7 +127,7 @@ Disassembly of `power_set_vol` (`0x0004c0b6`) in `mm_miner` showed that the onbo
 - Screen 6 displays the built-in logo (`logo_b.png`) by default. To set your own custom wallpaper, use the official **Avalon Family** app (native binary upload).
 
 ### 4. Power Management (Reboot & Power Off)
-- **Reboot** (`ascset|0,reboot,0`) and **Power Off** (displays `GOODBYE` icon for 1.5 s, then runs `sync && poweroff`) buttons in the **Device** card with confirmation prompts for safe shutdown without corrupting UBIFS.
+- **Reboot** (`ascset|0,reboot,0`) and **Power Off** (displays `GOODBYE` icon for 2.5 s, then runs `sync && poweroff`) buttons in the **Device** card with confirmation prompts for safe shutdown without corrupting UBIFS.
 
 ### 5. Official Avalon Family App Compatibility
 - First-time setup on a fresh miner, Bluetooth/Wi-Fi pairing, and regular operation through the official **Avalon Family** app are completely unchanged and continue to work alongside the Web UI.
@@ -164,7 +164,7 @@ Built from the base Phosphor OS `app_ubi` image using a two-pass **RISC-V64 macr
 ## Flashing Instructions
 
 ### Windows
-1. Download [`firmware/Phosphor_OS_Nano3S_OC_v5.kdimg`](firmware/Phosphor_OS_Nano3S_OC_v5.kdimg) and unpack [`tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip`](tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip).
+1. Download [`firmware/Phosphor_OS_Nano3S_OC_v5.kdimg`](https://github.com/RobSwierk/PhosphorOS/raw/main/firmware/Phosphor_OS_Nano3S_OC_v5.kdimg) and unpack [`tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip`](https://github.com/RobSwierk/PhosphorOS/raw/main/tools/AvalonHomeSeriesFirmwareUpgradeTool-windows-v2.2.1-0-gc3a400c-c137.zip).
 2. Verify SHA-256 of the `.kdimg` file: `B065F83AE0F8A124AF9EC7141E52E77EFB4E0EC9B3B358A3D5BD5802E424B29E`.
 3. Run **Avalon Home Series Firmware Upgrade Tool**, select `Phosphor_OS_Nano3S_OC_v5.kdimg`, connect your Avalon Nano 3S in upgrade mode, and flash (only `app_ubi` is updated).
 
